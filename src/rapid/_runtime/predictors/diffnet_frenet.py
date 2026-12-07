@@ -1,4 +1,4 @@
-# Adapted for the bundled RAPID runtime. See NOTICE.md for upstream attribution.
+# Adapted for the bundled RAPID runtime. See the README for upstream attribution.
 # Copyright (c) 2023, Zikang Zhou. All rights reserved.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");

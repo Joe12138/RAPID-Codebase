@@ -1,14 +1,18 @@
 # RAPID
 
-RAPID generates joint vehicle trajectories conditioned on map routes. It constructs Frenet-space prototypes by combining adaptive longitudinal speed profiles with a grid of lateral offsets. The default grid has seven longitudinal profiles and nine lateral offsets. The diffusion model uses their latent projections as route-conditioned priors.
+**Route-Conditioned Diffusion for Controllable Motion Generation** · AAAI 2027
 
-## Install
+RAPID generates joint vehicle trajectories conditioned on map routes. It models motion in a compact Frenet latent space and initializes diffusion with adaptive longitudinal and lateral motion prototypes aligned with each route.
+
+## Installation
 
 ```bash
 python -m pip install -e .
 ```
 
-The prototype generator and Frenet geometry run with PyTorch and NumPy.
+## Generate route prototypes
+
+The core package can generate route prototypes with PyTorch and NumPy. By default, it combines seven longitudinal profiles with nine lateral offsets to produce 63 candidates per agent.
 
 ```python
 import torch
@@ -51,7 +55,7 @@ The default setup uses 50 observed steps, 60 future steps, and the 10-dimensiona
 
 Runs write TensorBoard logs, the resolved training arguments, and Lightning checkpoints under `--output-dir`. Pass `--resume` to resume a training checkpoint.
 
-## Sample jointly from a checkpoint
+## Inference
 
 ```python
 from rapid.inference import load_baked_scene, load_checkpoint, sample_futures
@@ -69,7 +73,7 @@ print(samples.world_xy.shape)  # [eligible agents, samples, future steps, 2]
 
 `samples.agent_indices` maps rows back to the input agents. The sample dimension is shared across agents in each scene. Use compatible baked inputs and trusted pickle and checkpoint files. For a pre-built PyG batch, pass it directly to `sample_futures`.
 
-## Source layout
+## Repository layout
 
 | File | Role |
 | --- | --- |
@@ -84,6 +88,46 @@ print(samples.world_xy.shape)  # [eligible agents, samples, future steps, 2]
 
 Existing local integrations can select a legacy Frenet checkout with `--backend-root` or `RAPID_BACKEND_ROOT`. The default uses the bundled implementation.
 
-## License
+## License and acknowledgments
 
-RAPID contributions are available under the [Apache License 2.0](LICENSE). See [NOTICE.md](NOTICE.md) for the applicable upstream terms and attribution.
+RAPID contributions are available under the [Apache License 2.0](LICENSE). The bundled Frenet runtime draws on [OptTrajDiff](https://github.com/YixiaoWang7/OptTrajDiff) for optimal-prior diffusion and [QCNet](https://github.com/ZikangZhou/QCNet) for scene encoding and forecasting. Adapted source files retain the applicable upstream copyright and license notices. The [upstream Apache-2.0 license text](LICENSES/Apache-2.0.txt) accompanies those files.
+
+## Citation
+
+If you find RAPID helpful, please star this repository and cite our AAAI 2027 paper. We will update the BibTeX entry with the final proceedings details.
+
+### RAPID
+
+```bibtex
+@inproceedings{rapid2027,
+  title     = {{RAPID: Route-Conditioned Diffusion for Controllable Motion Generation}},
+  author    = {Lan, Wenxing and Zhang, Qingquan and Liu, Jialin and
+               Yuan, Bo and Chen, Huanhuan and Yao, Xin},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
+```
+
+### Upstream work
+
+Please also consider citing OptTrajDiff and Query-Centric Trajectory Prediction.
+
+```bibtex
+@inproceedings{wang2025optimizing,
+  title        = {Optimizing diffusion models for joint trajectory prediction and controllable generation},
+  author       = {Wang, Yixiao and Tang, Chen and Sun, Lingfeng and Rossi, Simone and
+                  Xie, Yichen and Peng, Chensheng and Hannagan, Thomas and Sabatini, Stefano and
+                  Poerio, Nicola and Tomizuka, Masayoshi and others},
+  booktitle    = {European Conference on Computer Vision},
+  pages        = {324--341},
+  year         = {2025},
+  organization = {Springer}
+}
+
+@inproceedings{zhou2023query,
+  title     = {Query-Centric Trajectory Prediction},
+  author    = {Zhou, Zikang and Wang, Jianping and Li, Yung-Hui and Huang, Yu-Kai},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2023}
+}
+```

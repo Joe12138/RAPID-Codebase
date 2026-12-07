@@ -28,7 +28,7 @@ training = [
 rapid-train = "rapid.train:main"
 
 [tool.setuptools]
-license-files = ["LICENSE", "NOTICE.md", "LICENSES/*.txt"]
+license-files = ["LICENSE", "LICENSES/*.txt"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
