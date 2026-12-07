@@ -1,0 +1,30 @@
+# Python build artifacts and environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data, model weights and run outputs
+/data/
+/assets/
+/runs/
+*.ckpt
+*.pt
+*.pth
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.parquet
+*.log
+
+# Local settings
+.env
+.DS_Store
+.idea/
+.vscode/
